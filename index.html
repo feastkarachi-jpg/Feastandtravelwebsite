@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feast & Travel — The World on a Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --maroon: #6B1A1A;
+  --maroon-light: #8B2020;
+  --maroon-dark: #4A0F0F;
+  --cream: #FAF8F4;
+  --black: #0D0D0D;
+  --gray: #888;
+  --light-gray: #E8E4DF;
+  --white: #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--black); overflow-x: hidden; }
+
+/* HEADER */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 72px;
+  background: rgba(250,248,244,0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--light-gray);
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; letter-spacing: 0.04em; color: var(--maroon); text-decoration: none; }
+.logo span { font-weight: 300; font-style: italic; color: var(--black); }
+nav { display: flex; gap: 36px; align-items: center; }
+nav a { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--black); text-decoration: none; transition: color 0.2s; }
+nav a:hover { color: var(--maroon); }
+.nav-subscribe { background: var(--maroon); color: var(--white) !important; padding: 9px 22px; letter-spacing: 0.12em; font-size: 0.65rem !important; transition: background 0.2s !important; }
+.nav-subscribe:hover { background: var(--maroon-dark) !important; }
+
+/* HERO */
+.hero { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
+.hero-left { background: var(--black); display: flex; flex-direction: column; justify-content: flex-end; padding: 64px 56px; position: relative; overflow: hidden; }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80') center/cover no-repeat;
+}
+.hero-tag { position: relative; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--maroon-light); margin-bottom: 18px; font-weight: 600; }
+.hero-title { position: relative; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 4.5vw, 4rem); font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 20px; }
+.hero-title em { font-style: italic; font-weight: 400; }
+.hero-excerpt { position: relative; font-size: 0.8rem; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 380px; margin-bottom: 32px; }
+.btn-read { position: relative; display: inline-flex; align-items: center; gap: 12px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--white); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px; transition: border-color 0.2s; }
+.btn-read:hover { border-color: var(--maroon-light); }
+.btn-read::after { content: '→'; font-size: 0.85rem; }
+.hero-right { display: grid; grid-template-rows: 1fr 1fr; }
+.hero-sub-card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px 36px; cursor: pointer; }
+.hero-sub-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%); z-index: 1; }
+.hero-sub-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.hero-sub-card:hover img { transform: scale(1.04); }
+.hero-sub-card > * { position: relative; z-index: 2; }
+.sub-tag { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--maroon-light); font-weight: 600; margin-bottom: 8px; }
+.sub-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--white); line-height: 1.25; }
+
+/* TICKER */
+.ticker { background: var(--maroon); color: var(--white); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-flex; animation: ticker 30s linear infinite; }
+.ticker-item { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; padding: 0 40px; }
+.ticker-dot { color: rgba(255,255,255,0.4); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTION LABEL */
+.section-label { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+.section-label span { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; color: var(--maroon); }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--light-gray); }
+
+/* FEATURED */
+.featured { padding: 80px 64px; max-width: 1400px; margin: 0 auto; }
+.featured-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1px; background: var(--light-gray); }
+.story-card { background: var(--cream); overflow: hidden; cursor: pointer; }
+.story-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.story-card:hover .story-card-img { transform: scale(1.03); }
+.img-wrap { overflow: hidden; }
+.story-card-body { padding: 24px 28px 32px; }
+.story-tag { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--maroon); margin-bottom: 10px; display: block; }
+.story-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 400; line-height: 1.25; color: var(--black); margin-bottom: 12px; }
+.story-card:first-child .story-title { font-size: 1.8rem; }
+.story-excerpt { font-size: 0.76rem; line-height: 1.75; color: var(--gray); margin-bottom: 18px; }
+.story-meta { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--gray); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.story-meta::before { content: ''; width: 20px; height: 1px; background: var(--maroon); display: inline-block; }
+
+/* QUOTE */
+.quote-section { background: var(--black); padding: 80px 64px; text-align: center; }
+.quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 6rem; color: var(--maroon); line-height: 0.5; margin-bottom: 24px; display: block; }
+.quote-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; font-style: italic; color: var(--white); max-width: 800px; margin: 0 auto 24px; line-height: 1.4; }
+.quote-attr { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--maroon-light); font-weight: 500; }
+
+/* DESTINATIONS */
+.destinations { padding: 80px 64px; max-width: 1400px; margin: 0 auto; }
+.dest-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.dest-card { position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; }
+.dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.dest-card:hover img { transform: scale(1.07); }
+.dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 50%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 20px; }
+.dest-country { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--maroon-light); font-weight: 600; margin-bottom: 6px; }
+.dest-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--white); line-height: 1.1; }
+
+/* JOURNAL */
+.journal { padding: 80px 64px; background: var(--white); }
+.journal-inner { max-width: 1400px; margin: 0 auto; }
+.journal-grid { display: grid; grid-template-columns: 1fr 2px 1fr 2px 1fr; gap: 0 40px; }
+.journal-divider { background: var(--light-gray); }
+.journal-item { padding: 0 0 40px; border-bottom: 1px solid var(--light-gray); margin-bottom: 40px; }
+.journal-item:last-child { border-bottom: none; margin-bottom: 0; }
+.journal-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--light-gray); line-height: 1; margin-bottom: 12px; }
+.journal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--black); margin-bottom: 10px; line-height: 1.3; }
+.journal-text { font-size: 0.76rem; line-height: 1.75; color: var(--gray); }
+
+/* NEWSLETTER */
+.newsletter { padding: 100px 64px; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--cream); position: relative; overflow: hidden; }
+.newsletter::before { content: 'F&T'; position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 22rem; font-weight: 600; color: var(--light-gray); opacity: 0.35; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; letter-spacing: -0.05em; }
+.newsletter-tag { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; color: var(--maroon); margin-bottom: 20px; position: relative; }
+.newsletter-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,3.5vw,3rem); font-weight: 300; color: var(--black); margin-bottom: 16px; position: relative; line-height: 1.2; }
+.newsletter-sub { font-size: 0.8rem; color: var(--gray); margin-bottom: 36px; position: relative; line-height: 1.7; }
+.newsletter-form { display: flex; max-width: 440px; width: 100%; position: relative; border: 1px solid var(--black); }
+.newsletter-form input { flex: 1; padding: 14px 20px; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; border: none; outline: none; background: transparent; color: var(--black); letter-spacing: 0.05em; }
+.newsletter-form input::placeholder { color: var(--gray); }
+.newsletter-form button { background: var(--maroon); color: var(--white); border: none; padding: 14px 24px; font-family: 'Montserrat', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.newsletter-form button:hover { background: var(--maroon-dark); }
+
+/* FOOTER */
+footer { background: var(--black); color: var(--white); padding: 64px 64px 32px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 32px; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.45); margin-top: 10px; line-height: 1.5; }
+.footer-col h4 { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; color: var(--maroon-light); margin-bottom: 20px; }
+.footer-col a { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+.footer-socials { display: flex; gap: 20px; }
+.footer-socials a { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+.footer-socials a:hover { color: var(--maroon-light); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.9s ease forwards; }
+.d1 { animation-delay: 0.05s; opacity: 0; }
+.d2 { animation-delay: 0.2s; opacity: 0; }
+.d3 { animation-delay: 0.35s; opacity: 0; }
+.d4 { animation-delay: 0.5s; opacity: 0; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  header { padding: 0 28px; } nav { gap: 20px; }
+  .hero { grid-template-columns: 1fr; grid-template-rows: 60vh auto; }
+  .hero-right { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .featured, .destinations, .journal, .newsletter { padding: 60px 28px; }
+  .featured-grid { grid-template-columns: 1fr 1fr; }
+  .dest-grid { grid-template-columns: 1fr 1fr; }
+  .journal-grid { grid-template-columns: 1fr; }
+  .journal-divider { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  header { padding: 0 20px; } .logo { font-size: 1.25rem; }
+  nav a:not(.nav-subscribe) { display: none; }
+  .hero-left { padding: 40px 28px; }
+  .featured-grid, .dest-grid { grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .newsletter { padding: 60px 24px; }
+  .newsletter::before { font-size: 10rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Feast <span>& Travel</span></a>
+  <nav>
+    <a href="#">Destinations</a>
+    <a href="#">Food</a>
+    <a href="#">Culture</a>
+    <a href="#">Journal</a>
+    <a href="#" class="nav-subscribe">Subscribe</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-bg"></div>
+    <div class="hero-tag fade-up d1">✦ Editor's Pick</div>
+    <h1 class="hero-title fade-up d2">The Last <em>Tables</em><br>of San Sebastián</h1>
+    <p class="hero-excerpt fade-up d3">Inside the Basque country's most secretive dining rooms — where chefs have cooked the same recipes for four generations and reservations are made by word of mouth alone.</p>
+    <a href="#" class="btn-read fade-up d4">Read the story</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-sub-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt="Kyoto">
+      <span class="sub-tag">✦ Travel</span>
+      <h2 class="sub-title">48 Hours in Kyoto:<br>A Culinary Pilgrimage</h2>
+    </div>
+    <div class="hero-sub-card">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=700&q=80" alt="Morocco">
+      <span class="sub-tag">✦ Food</span>
+      <h2 class="sub-title">Marrakech at Dawn —<br>Medina Markets</h2>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Tokyo Ramen Season</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Wine Routes of Tuscany</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Hidden Gems — Bangkok Street Food</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">New Nordic: Copenhagen 2025</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">The Art of the French Breakfast</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Coastal Peru — Ceviche & Beyond</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Tokyo Ramen Season</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Wine Routes of Tuscany</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Hidden Gems — Bangkok Street Food</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">New Nordic: Copenhagen 2025</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">The Art of the French Breakfast</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Coastal Peru — Ceviche & Beyond</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section class="featured">
+  <div class="section-label"><span>✦ Featured Stories</span></div>
+  <div class="featured-grid">
+    <div class="story-card">
+      <div class="img-wrap"><img class="story-card-img" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80" alt="Featured"></div>
+      <div class="story-card-body">
+        <span class="story-tag">✦ Food & Culture</span>
+        <h2 class="story-title">The Women Who Keep Oaxacan Cuisine Alive</h2>
+        <p class="story-excerpt">A journey through smoke-filled kitchens, centuries-old mole recipes, and the matriarchs who refuse to let tradition disappear.</p>
+        <div class="story-meta">By Elena Vasquez &nbsp;·&nbsp; 12 min read</div>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="img-wrap"><img class="story-card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Portugal"></div>
+      <div class="story-card-body">
+        <span class="story-tag">✦ Travel</span>
+        <h2 class="story-title">Portugal's Silver Coast: The Road Less Eaten</h2>
+        <p class="story-excerpt">Beyond Lisbon's tourist trail lies a coastline of fishermen's taverns and salt-crusted perfection.</p>
+        <div class="story-meta">By James Moreau &nbsp;·&nbsp; 8 min read</div>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="img-wrap"><img class="story-card-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Michelin"></div>
+      <div class="story-card-body">
+        <span class="story-tag">✦ Dining</span>
+        <h2 class="story-title">Inside the World's Most Secluded Michelin Table</h2>
+        <p class="story-excerpt">No sign. No social media. A twelve-seat restaurant on a Norwegian fjord with a two-year waitlist.</p>
+        <div class="story-meta">By Nadia Chen &nbsp;·&nbsp; 10 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <span class="quote-mark">"</span>
+  <p class="quote-text">To travel is to eat. To eat is to understand a people, their land, their grief, and their joy.</p>
+  <span class="quote-attr">✦ Feast & Travel — Founding Manifesto</span>
+</section>
+
+<section class="destinations">
+  <div class="section-label"><span>✦ Destinations</span></div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500&q=80" alt="London">
+      <div class="dest-overlay"><div class="dest-country">England</div><div class="dest-name">London</div></div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=500&q=80" alt="Tokyo">
+      <div class="dest-overlay"><div class="dest-country">Japan</div><div class="dest-name">Tokyo</div></div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=500&q=80" alt="Paris">
+      <div class="dest-overlay"><div class="dest-country">France</div><div class="dest-name">Paris</div></div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=500&q=80" alt="Marrakech">
+      <div class="dest-overlay"><div class="dest-country">Morocco</div><div class="dest-name">Marrakech</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="journal">
+  <div class="journal-inner">
+    <div class="section-label"><span>✦ The Food Journal</span></div>
+    <div class="journal-grid">
+      <div>
+        <div class="journal-item">
+          <div class="journal-num">01</div>
+          <div class="journal-title">Why Every Italian Grandmother Uses This One Ingredient</div>
+          <p class="journal-text">It isn't olive oil. It isn't garlic. The secret hiding in plain sight across kitchens from Naples to Bologna.</p>
+        </div>
+        <div class="journal-item">
+          <div class="journal-num">02</div>
+          <div class="journal-title">The Ritual of the Japanese Breakfast</div>
+          <p class="journal-text">Miso, pickles, steamed rice, and something raw from the sea — a morning routine perfected over eight centuries.</p>
+        </div>
+      </div>
+      <div class="journal-divider"></div>
+      <div>
+        <div class="journal-item">
+          <div class="journal-num">03</div>
+          <div class="journal-title">Street Food That Changed Fine Dining Forever</div>
+          <p class="journal-text">How the taco, the banh mi, and the dumpling infiltrated the world's most celebrated restaurant menus.</p>
+        </div>
+        <div class="journal-item">
+          <div class="journal-num">04</div>
+          <div class="journal-title">A Guide to Eating Alone in a Foreign City</div>
+          <p class="journal-text">Counter seats, market stalls, and the quiet joy of a meal with no one to impress but yourself.</p>
+        </div>
+      </div>
+      <div class="journal-divider"></div>
+      <div>
+        <div class="journal-item">
+          <div class="journal-num">05</div>
+          <div class="journal-title">The Lost Spice Routes of Southeast Asia</div>
+          <p class="journal-text">Retracing ancient trading paths through the Maluku Islands — where nutmeg once caused wars.</p>
+        </div>
+        <div class="journal-item">
+          <div class="journal-num">06</div>
+          <div class="journal-title">How to Order Wine Like a Local in Burgundy</div>
+          <p class="journal-text">The unwritten rules, the right questions, and the one phrase that will earn instant respect.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-tag">✦ The Dispatch</div>
+  <h2 class="newsletter-title">Stories Worth Travelling For,<br>Delivered Weekly</h2>
+  <p class="newsletter-sub">Join 40,000 food lovers and wanderers. No spam — just beautifully written dispatches<br>from the world's most interesting tables.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="#">Feast <span style="color:#fff;font-style:italic;font-weight:300">& Travel</span></a>
+      <p class="footer-tagline">The world is a menu.<br>We help you order.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Destinations</a>
+      <a href="#">Food Stories</a>
+      <a href="#">Restaurant Guides</a>
+      <a href="#">Recipes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Journal</h4>
+      <a href="#">Editor's Letter</a>
+      <a href="#">Field Notes</a>
+      <a href="#">Photo Essays</a>
+      <a href="#">Wine & Spirits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Contribute</a>
+      <a href="#">Advertise</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Feast & Travel. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">YouTube</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
